@@ -1,0 +1,22 @@
+@media (max-width: 991.98px) {
+       #mainNavbar {
+         position: absolute;
+         top: 100%; /* 👈 Now it means: exactly below hamburger */
+         left: 0;
+         width: 100%;
+         background-color: #f8f9fa;
+         z-index: 1000;
+         padding: 1rem;
+         border-top: 1px solid #ccc;
+         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+       }
+     
+       .navbar-collapse.collapse.show {
+         display: block !important;
+       }
+     
+       .navbar-nav {
+         align-items: flex-start;
+       }
+     }
+     

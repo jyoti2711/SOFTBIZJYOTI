@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SOFTBIZJYOTI - My Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <script src="{% static 'js/script.js' %}"></script>
+
+  <!-- Favicons -->
+  <link rel="icon" href="{% static 'assets/software-icon.png' %}" type="image/png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f4f8f7;
+    }
+    .projects-section {
+      padding: 60px 0;
+    }
+    .project-card {
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover {
+      transform: scale(1.05);
+    }
+    .card-img-top {
+      height: 180px;
+      object-fit: cover;
+    }
+    .btn-outline-success {
+      border-radius: 20px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: #2c6e49;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Header Start -->
+  <header class="bg-white border-bottom shadow-sm py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h4 text-success fw-bold m-0">
+        <a href="{% url 'home' %}" class="text-decoration-none">SOFTBIZJYOTI</a>
+      </h1>
+
+      <nav>
+        <ul class="nav">
+          <!-- Settings Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.path in ['/about/', '/service/'] %}active{% endif %}" href="#" data-bs-toggle="dropdown">
+              Settings <i class="dicon ion-md-arrow-dropdown"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'home' %}">Home</a></li>
+              <li><a class="dropdown-item" href="{% url 'about' %}">About</a></li>
+              <li><a class="dropdown-item" href="{% url 'service' %}">Services</a></li>
+            </ul>
+          </li>
+      
+          <!-- Portfolio Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.path in ['/portfolio/', '/project/', '/skills/', '/certification/', '/contact/'] %}active{% endif %}" href="{% url 'portfolio' %}" data-bs-toggle="dropdown">
+              Portfolio <i class="dicon ion-md-arrow-dropdown"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'portfolio' %}">About Us</a></li>
+              <li><a class="dropdown-item" href="{% url 'project' %}">Project</a></li>
+              <li><a class="dropdown-item" href="{% url 'skills' %}">Skills</a></li>
+              <li><a class="dropdown-item" href="{% url 'certification' %}">Certification</a></li>
+              <li><a class="dropdown-item" href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+          </li>
+      
+          <li class="nav-item {% if request.path == '/price/' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'price' %}">Price</a>
+          </li>
+      
+          <!-- Generic Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dropdown</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Menu 1</a></li>
+              <li><a class="dropdown-item" href="#">Menu 2</a></li>
+              <li><a class="dropdown-item" href="#">Menu 3</a></li>
+            </ul>
+          </li>
+      
+          <li class="nav-item {% if request.path == '/contact/' %}active{% endif %}">
+            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+          </li>
+        </ul>
+      </nav>
+      
+    </div>
+  </header>
+  <!-- Header End -->
+
+<!-- Portfolio Section -->
+<section id="projects" class="projects-section bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">My Projects</h2>
+    <div class="row">
+
+      <!-- Project 1 -->
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card project-card h-100">
+          <img src="{% static 'assets/cal.jpg' %}" class="card-img-top" alt="Calculator App">
+          <div class="card-body">
+            <h5 class="card-title">Calculator App</h5>
+            <p class="card-text">Simple calculator built using HTML, CSS, and JS.</p>
+          </div>
+          <div class="card-footer text-center">
+            <a href="https://github.com/jyoti2711/CALCULATOR.git" target="_blank" class="btn btn-outline-success">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card project-card h-100">
+          <img src="{% static 'assets/img.jpg' %}" class="card-img-top" alt="Image Gallery">
+          <div class="card-body">
+            <h5 class="card-title">Image Gallery</h5>
+            <p class="card-text">Gallery app with lightbox and responsive layout.</p>
+          </div>
+          <div class="card-footer text-center">
+            <a href="https://github.com/jyoti2711/IMAGE-GALLERY.git" target="_blank" class="btn btn-outline-success">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card project-card h-100">
+          <img src="{% static 'assets/toktoe.png' %}" class="card-img-top" alt="Tic Tac Toe Game">
+          <div class="card-body">
+            <h5 class="card-title">Tic Tac Toe</h5>
+            <p class="card-text">Classic 2-player game using JavaScript logic.</p>
+          </div>
+          <div class="card-footer text-center">
+            <a href="https://github.com/jyoti2711/jyoti2711.git" target="_blank" class="btn btn-outline-success">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card project-card h-100">
+          <img src="{% static 'assets/port.png' %}" class="card-img-top" alt="Portfolio Website">
+          <div class="card-body">
+            <h5 class="card-title">My Portfolio Site</h5>
+            <p class="card-text">Responsive site showcasing my skills and journey.</p>
+          </div>
+          <div class="card-footer text-center">
+            <a href="https://github.com/jyoti2711/my-portfolio.git" target="_blank" class="btn btn-outline-success">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer Start -->
+
+
+<footer class="bg-dark text-white text-center py-4">
+  <div class="container">
+    <p class="mb-1">© 2025 Jyoti's Portfolio. All rights reserved.</p>
+    <p class="mb-3">Made with 💛 using Bootstrap</p>
+    <div class="d-flex justify-content-center gap-3">
+    </div>
+  </div>
+</footer>
+
+
+<footer class="bg-dark text-white py-5 mt-auto">
+  <div class="container">
+    <div class="row">
+
+      <!-- Branding -->
+      <div class="col-md-4 mb-4">
+        <h5 class="font-weight-bold text-success">SOFTBIZJYOTI</h5>
+        <p>Crafting instantly deliverable software for smart, modern businesses. Fast, secure, and founder-led solutions built to grow with you.</p>
+      </div>
+
+      <!-- Navigation -->
+<div class="col-md-4 mb-4">
+  <h5 class="font-weight-bold">Explore</h5>
+  <ul class="list-unstyled">
+    <li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
+    <li><a href="{% url 'service' %}" class="text-white text-decoration-none">Services</a></li>
+    <li><a href="{% url 'price' %}" class="text-white text-decoration-none">Pricing</a></li>
+    <li><a href="{% url 'contact' %}" class="text-white text-decoration-none">Contact</a></li>
+  </ul>
+</div>
+
+
+
+      <!-- Contact Info -->
+      <div class="col-md-4 mb-4">
+        <h5 class="font-weight-bold">Let's Connect</h5>
+        <p class="mb-1">📧 <a href="mailto:jyotikumarimuza@gmail.com" class="text-white text-decoration-none">jyotikumarimuza@gmail.com</a></p>
+        <p>📞 <a href="tel:+1234567890" class="text-white text-decoration-none">+123 456 7890</a></p>
+        <p>🌐 <a href="https://github.com/jyoti2711" target="_blank" class="text-white text-decoration-none">GitHub</a> |
+          <a href="https://www.linkedin.com/in/jyoti-kumari-986687254" target="_blank" class="text-white text-decoration-none">LinkedIn</a></p>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center border-top pt-3">
+      <small class="text-secondary">&copy; 2025 SOFTBIZJYOTI • Powered by Bootstrap • Built with 💛 by Jyoti Kumari</small>
+    </div>
+  </div>
+</footer>
+<!-- Footer End -->
+
+<!-- Bootstrap JS (jQuery first, then Popper.js, then Bootstrap JS) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

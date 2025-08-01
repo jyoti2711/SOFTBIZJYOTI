@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="utf-8" />
+       <title>SOFTBIZJYOTI</title>
+       <meta name="viewport" content="width=device-width, initial-scale=1" />
+       {% load static %}
+       <script src="{% static 'js/script.js' %}"></script>
+       <!-- Bootstrap 5 CSS CDN -->
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+     </head>
+</head>
+<body class="bg-light">
+
+ <!-- Header Start -->
+ <header class="bg-white border-bottom shadow-sm py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h1 class="h4 text-success fw-bold m-0">
+      <a href="{% url 'home' %}" class="text-decoration-none">SOFTBIZJYOTI</a>
+    </h1>
+
+    <nav>
+      <ul class="nav">
+        <!-- Settings Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if request.path == '/about/' or request.path == '/service/' %}active{% endif %}" href="#" data-bs-toggle="dropdown">
+            Settings <i class="dicon ion-md-arrow-dropdown"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'home' %}">Home</a></li>
+            <li><a class="dropdown-item" href="{% url 'about' %}">About</a></li>
+            <li><a class="dropdown-item" href="{% url 'service' %}">Services</a></li>
+          </ul>
+        </li>
+
+        <!-- Portfolio Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle <a class="nav-link dropdown-toggle {% if request.path == '/portfolio/' or request.path == '/project/' or request.path == '/skills/' or request.path == '/certification/' or request.path == '/contact/' %}active{% endif %}"" href="{% url 'portfolio' %}" data-bs-toggle="dropdown">
+            Portfolio <i class="dicon ion-md-arrow-dropdown"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'portfolio' %}">About Us</a></li>
+            <li><a class="dropdown-item" href="{% url 'project' %}">Project</a></li>
+            <li><a class="dropdown-item" href="{% url 'skills' %}">Skills</a></li>
+            <li><a class="dropdown-item" href="{% url 'certification' %}">Certification</a></li>
+            <li><a class="dropdown-item" href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item {% if request.path == '/price/' %}active{% endif %}">
+          <a class="nav-link" href="{% url 'price' %}">Price</a>
+        </li>
+
+        <!-- Generic Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dropdown</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Menu 1</a></li>
+            <li><a class="dropdown-item" href="#">Menu 2</a></li>
+            <li><a class="dropdown-item" href="#">Menu 3</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item {% if request.path == '/contact/' %}active{% endif %}">
+          <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- Header End -->
+
+<!--cotact code-->
+<section class="py-5 bg-light">
+  <div class="container">
+    <!-- Section Title -->
+    <div class="text-center mb-4">
+      <h2 class="text-primary">Contact Us</h2>  
+      <p class="text-secondary">Lorem Ipsum is simply dummy text of the printing and typesetting industry...</p>
+    </div>
+
+    <div class="row gy-4">
+      <!-- Contact Info -->
+      <div class="col-md-6">
+        <div class="d-flex align-items-start mb-4">
+          <i class="fas fa-home fa-lg text-primary-emphasis me-3 pt-1"></i>
+          <div>
+            <h6 class="fw-semibold mb-1 text-danger">📍Address</h6>
+            <p class="text-primary-emphasis">4671 Sugar Camp Road,<br>Owatonna, Minnesota, 55060</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-start mb-4">
+          <i class="fas fa-phone fa-lg text-success me-3 pt-1"></i>
+          <div>
+            <h6 class="fw-semibold mb-1 text-danger">📞Phone</h6>
+            <p class="text-primary-emphasis">571-457-2321</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-start">
+          <i class="fas fa-envelope fa-lg text-danger me-3 pt-1"></i>
+          <div>
+            <h6 class="fw-semibold mb-1 text-danger">📧Email</h6>
+            <p class="text-primary-emphasis">ntamerrwael@mfano.ga</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-6">
+        <form id="contact-form" method="post" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <h4 class="fw-semibold mb-1 text-danger">Send Message</h4>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+            <label for="name">Full Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" placeholder="Email" required>
+            <label for="email">Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <textarea class="form-control" placeholder="Type your message..." id="message" style="height: 150px" required></textarea>
+            <label for="message">Type your Message...</label>
+          </div>
+          <button type="submit" class="btn btn-outline-primary px-4">Send</button>
+        </form>
+
+        <!-- ✅ Confirmation message (add this just after form ends) -->
+        <div id="form-alert" class="alert alert-success d-none mt-3" role="alert">
+          ✅ Message sent successfully!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--end-->
+
+
+ 
+    <!-- Footer Start -->
+
+    <footer class="bg-dark text-white text-center py-4">
+      <div class="container">
+        <p class="mb-1">© 2025 Jyoti's Portfolio. All rights reserved.</p>
+        <p class="mb-3">Made with 💛 using Bootstrap</p>
+        <div class="d-flex justify-content-center gap-3">
+        </div>
+      </div>
+    </footer>
+    
+    <!--footer-->
+  
+  <footer class="bg-dark text-white py-5 mt-auto">
+    <div class="container">
+      <div class="row">
+        <!-- Branding -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold text-success">SOFTBIZJYOTI</h5>
+          <p>Crafting instantly deliverable software for smart, modern businesses. Fast, secure, and founder-led solutions built to grow with you.</p>
+        </div>
+  
+        <!-- Navigation -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="Service.html" class="text-white text-decoration-none">Services</a></li>
+            <li><a href="price.html" class="text-white text-decoration-none">Pricing</a></li>
+            <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+  
+        <!-- Contact Info -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Let's Connect</h5>
+          <p class="mb-1">📧 <a href="mailto:jyotikumarimuza@gmail.com" class="text-white text-decoration-none">jyotikumarimuza@gmail.com</a></p>
+          <p>📞 <a href="tel:+1234567890" class="text-white text-decoration-none">+123 456 7890</a></p>
+          <p>🌐 <a href="https://github.com/jyoti2711" target="_blank" class="text-white text-decoration-none">GitHub</a> |
+            <a href="https://www.linkedin.com/in/jyoti-kumari-986687254" target="_blank" class="text-white text-decoration-none">LinkedIn</a></p>
+        </div>
+      </div>
+  
+      <!-- Copyright -->
+      <div class="text-center border-top pt-3">
+        <small class="text-secondary">&copy; 2025 SOFTBIZJYOTI • Powered by Bootstrap • Built with 💛 by Jyoti Kumari</small>
+      </div>
+    </div>
+  </footer>
+  <!-- Footer End -->
+  
+<!-- Bootstrap JS (Optional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

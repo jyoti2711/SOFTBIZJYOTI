@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+
+  {% load static %}
+<script src="{% static 'js/script.js' %}"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+ <!-- Header Start -->
+ <header class="bg-white border-bottom shadow-sm py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h1 class="h4 text-success fw-bold m-0">
+      <a href="{% url 'home' %}" class="text-decoration-none">SOFTBIZJYOTI</a>
+    </h1>
+
+    <nav>
+      <ul class="nav">
+        <!-- Settings Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if request.path == '/about/' or request.path == '/service/' %}active{% endif %}" href="#" data-bs-toggle="dropdown">
+            Settings <i class="dicon ion-md-arrow-dropdown"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'home' %}">Home</a></li>
+            <li><a class="dropdown-item" href="{% url 'about' %}">About</a></li>
+            <li><a class="dropdown-item" href="{% url 'service' %}">Services</a></li>
+          </ul>
+        </li>
+
+        <!-- Portfolio Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle <a class="nav-link dropdown-toggle {% if request.path == '/portfolio/' or request.path == '/project/' or request.path == '/skills/' or request.path == '/certification/' or request.path == '/contact/' %}active{% endif %}"" href="{% url 'portfolio' %}" data-bs-toggle="dropdown">
+            Portfolio <i class="dicon ion-md-arrow-dropdown"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'portfolio' %}">About Us</a></li>
+            <li><a class="dropdown-item" href="{% url 'project' %}">Project</a></li>
+            <li><a class="dropdown-item" href="{% url 'skills' %}">Skills</a></li>
+            <li><a class="dropdown-item" href="{% url 'certification' %}">Certification</a></li>
+            <li><a class="dropdown-item" href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item {% if request.path == '/price/' %}active{% endif %}">
+          <a class="nav-link" href="{% url 'price' %}">Price</a>
+        </li>
+
+        <!-- Generic Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dropdown</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Menu 1</a></li>
+            <li><a class="dropdown-item" href="#">Menu 2</a></li>
+            <li><a class="dropdown-item" href="#">Menu 3</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item {% if request.path == '/contact/' %}active{% endif %}">
+          <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- Header End -->
+
+
+
+<!-- About JyotiTech Section -->
+<section id="about" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Image Column -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="../static/assets/favicon.ico/logo/sotf.png" alt="Jyoti Kumari - Founder JyotiTech" class="img-fluid rounded shadow" />
+      </div>
+
+      <!-- Content Column -->
+      <div class="col-md-6">
+        <h2 class="fw-bold text-primary"><em>About JyotiTech</em></h2>
+        <p class="text-muted">
+          <em><strong>JyotiTech</strong> is a modern software venture founded by <strong>Jyoti Kumari</strong>, blending clean design and business-focused development. Built from real experience in building frontend and backend solutions, our goal is to provide hosted platforms that deliver instant value—without sharing code.</em>
+        </p>
+        <p class="text-muted">
+          <em>Based in Meerut, with roots in Bihar, we believe technology should be simple, scalable, and customer-ready. Our services include frontend UI, Django APIs, Paytm payment flows, and full-stack web apps tailored for freelancers, startups, and online businesses.</em>
+        </p>
+        <p class="text-muted">
+          <em>Whether you're launching a portfolio, selling digital products, or running a SaaS platform—we help you build it, host it, and get it live.</em>
+        </p>
+        <a href="../templates/Service.html" class="btn btn-outline-primary mt-3"><em>Explore Our Services</em></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section class="about py-5 bg-light">
+  <div class="container">
+
+    <header class="text-center mb-5">
+      <h2 class="fw-bold text-primary"><em>Who We Are</em></h2>
+      <p class="text-muted"><em>From frontend visuals to backend logic — JyotiTech delivers full-stack solutions that launch businesses online.</em></p>
+    </header>
+
+    <!-- Intro Row -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="../static/assets/banner/img-adv--thumbs-up-blob.webp" alt="Welcome Image" class="img-fluid rounded shadow" />
+      </div>
+      <div class="col-md-6">
+        <h3 class="fw-bold text-dark"><em>Welcome to JyotiTech</em></h3>
+        <p class="text-muted">
+          <em>We build instantly accessible, business-ready web platforms. Whether you're selling digital products, offering services, or showcasing your work — we help you go live fast, with precision and purpose.</em>
+        </p>
+        <a href="#" class="btn btn-outline-primary mt-2"><em>Read More</em></a>
+      </div>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="row text-center">
+      <!-- Our Mission -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <img src="../static/assets/favicon.ico/frontedn.webp" alt="Frontend Development" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-primary"><em>Our Mission</em></h5>
+            <p class="text-muted">
+              <em>Hi, I’m Jyoti Kumari — a Front-End Developer with a passion for crafting instantly deliverable solutions. With a strong foundation in HTML, CSS, JavaScript, and Bootstrap, I turn concepts into responsive, brand-ready products using ReactJS and Django.</em>
+            </p>
+            <a href="#" class="btn btn-link"><em>Read More</em></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Vision -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <img src="../static/assets/favicon.ico/Backend-Web-Developmen.jpg" alt="Backend Development" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-success"><em>Our Vision</em></h5>
+            <p class="text-muted">
+              <em>As a Backend Developer, I create scalable, secure systems using Python and Django — focusing on real-time APIs, user authentication, and seamless data handling to empower user experiences and business logic.</em>
+            </p>
+            <a href="#" class="btn btn-link"><em>Read More</em></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Objective -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <img src="../static/assets/favicon.ico/full stack.webp" alt="Full Stack Development" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-warning"><em>Our Objective</em></h5>
+            <p class="text-muted">
+              <em>I bring full-stack skills to create launch-ready platforms using React, Django, Git, and cloud deployment. I believe in building systems where every element — frontend, backend, payment flow — works together to provide value.</em>
+            </p>
+            <a href="#" class="btn btn-link"><em>Read More</em></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+ 
+    <!-- Footer Start -->
+
+    <footer class="bg-dark text-white text-center py-4">
+      <div class="container">
+        <p class="mb-1">© 2025 Jyoti's Portfolio. All rights reserved.</p>
+        <p class="mb-3">Made with 💛 using Bootstrap</p>
+        <div class="d-flex justify-content-center gap-3">
+        </div>
+      </div>
+    </footer>
+    
+    <!--footer-->
+  
+  <footer class="bg-dark text-white py-5 mt-auto">
+    <div class="container">
+      <div class="row">
+        <!-- Branding -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold text-success">SOFTBIZJYOTI</h5>
+          <p>Crafting instantly deliverable software for smart, modern businesses. Fast, secure, and founder-led solutions built to grow with you.</p>
+        </div>
+  
+        <!-- Navigation -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="Service.html" class="text-white text-decoration-none">Services</a></li>
+            <li><a href="price.html" class="text-white text-decoration-none">Pricing</a></li>
+            <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+  
+        <!-- Contact Info -->
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">Let's Connect</h5>
+          <p class="mb-1">📧 <a href="mailto:jyotikumarimuza@gmail.com" class="text-white text-decoration-none">jyotikumarimuza@gmail.com</a></p>
+          <p>📞 <a href="tel:+1234567890" class="text-white text-decoration-none">+123 456 7890</a></p>
+          <p>🌐 <a href="https://github.com/jyoti2711" target="_blank" class="text-white text-decoration-none">GitHub</a> |
+            <a href="https://www.linkedin.com/in/jyoti-kumari-986687254" target="_blank" class="text-white text-decoration-none">LinkedIn</a></p>
+        </div>
+      </div>
+  
+      <!-- Copyright -->
+      <div class="text-center border-top pt-3">
+        <small class="text-secondary">&copy; 2025 SOFTBIZJYOTI • Powered by Bootstrap • Built with 💛 by Jyoti Kumari</small>
+      </div>
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
